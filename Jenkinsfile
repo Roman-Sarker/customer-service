@@ -21,7 +21,29 @@ pipeline {
             }
         }
 
-        // ── 2. VERIFY ENVIRONMENT ────────────────────────────────────────────
+        // ── 2. SETUP DOCKER CLI (auto-install if missing) ────────────────────
+        stage('Setup Docker CLI') {
+            steps {
+                echo '=== Ensuring Docker CLI is available ==='
+                sh '''
+                    if ! command -v docker > /dev/null 2>&1; then
+                        echo "Docker CLI not found. Installing..."
+                        apt-get update -qq
+                        install -m 0755 -d /etc/apt/keyrings
+                        curl -fsSL https://download.docker.com/linux/debian/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+                        chmod a+r /etc/apt/keyrings/docker.gpg
+                        echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/debian bookworm stable" > /etc/apt/sources.list.d/docker.list
+                        apt-get update -qq
+                        apt-get install -y -qq docker-ce-cli
+                        echo "Docker CLI installed successfully."
+                    else
+                        echo "Docker CLI already available: $(docker --version)"
+                    fi
+                '''
+            }
+        }
+
+        // ── 3. VERIFY ENVIRONMENT ────────────────────────────────────────────
         stage('Verify Environment') {
             steps {
                 echo '=== Checking Java & Maven versions ==='
