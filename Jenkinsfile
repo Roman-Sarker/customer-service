@@ -86,7 +86,6 @@ pipeline {
                     docker rm   customer-service || true
                     docker run -d \\
                         --name customer-service \\
-                        --network host \\
                         -p 8081:8081 \\
                         ${DOCKER_IMAGE}:${DOCKER_TAG}
                 """
