@@ -5,7 +5,8 @@ spring:
   application:
     name: customer-service
   datasource:
-    url: jdbc:oracle:thin:@host.docker.internal:1521/XEPDB1
+    url: jdbc:oracle:thin:@host.docker.internal:1521/XEPDB1          # Enable it for dockerhub env
+#    url: jdbc:oracle:thin:@localhost:1521/XEPDB1                      # Enable it for local/IDE env
     username: customer_db
     password: password123
     driver-class-name: oracle.jdbc.OracleDriver
